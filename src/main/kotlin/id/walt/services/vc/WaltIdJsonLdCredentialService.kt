@@ -201,7 +201,7 @@ open class WaltIdJsonLdCredentialService : JsonLdCredentialService() {
             throw NoSuchElementException("No LD proof found on VC")
         }
         
-        verificatioResults = listOf(VerificationResult)
+        val verificatioResults = mutableListOf(VerificationResult)
         ldProofs.forEach {
             val ldProof = it
 
