@@ -196,12 +196,12 @@ open class WaltIdJsonLdCredentialService : JsonLdCredentialService() {
         log.debug { "Decoded Json LD object: $jsonLdObject" }
 
         val ldProofs = LdProof.getFromJsonLDObjectAsList(jsonLdObject)
-        if (ldProofs == null) {
+        if (ldProofs == null || ldProofs.count() == 0) {
             log.info { "No LD proof found on VC" }
             throw NoSuchElementException("No LD proof found on VC")
         }
         
-        val verificatioResults = mutableListOf(VerificationResult)
+        val verificatioResults = mutableListOf<Boolean>()
         ldProofs.forEach {
             val ldProof = it
 
@@ -209,29 +209,25 @@ open class WaltIdJsonLdCredentialService : JsonLdCredentialService() {
 
             val verifier = selectLdVerifier(ldSignatureType, publicKey)
 
-            log.debug { "Loaded Json LD verifier with signature suite: ${verifier.signatureSuite}" }
+            log.debug { "Loaded ${verificatioResults.count() + 1}. Json LD verifier with signature suite: ${verifier.signatureSuite}" }
 
             val verificatioResult = try {
                 verifier.verify(jsonLdObject)
             } catch (ldExc: JsonLDException) {
                 if (ldExc.code == JsonLdErrorCode.LOADING_REMOTE_CONTEXT_FAILED) {
                     // if JSON LD remote context failed to load, retry once
-                    log.warn { "JSON LD remote context failed to load, retrying once..." }
+                    log.warn { "${verificatioResults.count() + 1}. JSON LD remote context failed to load, retrying once..." }
                     verifier.verify(jsonLdObject)
                 } else {
                     throw ldExc
                 }
             }
 
-            log.debug { "Json LD verifier returned: $verificatioResult" }
+            log.debug { "${verificatioResults.count() + 1}. Json LD verifier returned: $verificatioResult" }
             verificatioResults.add(verificatioResult)
         }
         
-        val result = verificatioResults.all { control % it.result == true }
-        val policyResults = verificatioResults
-            .flatMap { map -> map.entries }
-            .groupBy({ it.policyResults })
-        return VerificationResult(result, policyResults)
+        return VerificationResult(verificatioResults.all { it }, getVerificationTypeFor(vcObj))
     }
 
     override fun addProof(credMap: Map<String, String>, ldProof: LdProof): String {
