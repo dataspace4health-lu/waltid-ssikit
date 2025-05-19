@@ -129,7 +129,6 @@ open class WaltIdJsonLdCredentialService : JsonLdCredentialService() {
         signer.verificationMethod = URI.create(config.issuerVerificationMethod ?: vm)
         signer.proofPurpose = config.proofPurpose
 
-
         log.debug { "Signing: $jsonLdObject" }
         try {
             signer.sign(jsonLdObject)

@@ -147,6 +147,7 @@ object CoreAPI {
                     delete("{id}", documented(VcController.deleteDocs(), VcController::delete))
                     post("create", documented(VcController.createDocs(), VcController::create))
                     post("present", documented(VcController.presentDocs(), VcController::present))
+                    post("sign", documented(VcController.signDocs(), VcController::sign))
                     post("verify", documented(VcController.verifyDocs(), VcController::verify))
                     post("import", documented(VcController.importDocs(), VcController::import))
                 }

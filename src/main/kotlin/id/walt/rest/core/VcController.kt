@@ -1,8 +1,11 @@
 package id.walt.rest.core
 
+import id.walt.common.KlaxonWithConverters
 import id.walt.credentials.w3c.toPresentableCredential
+import id.walt.sdjwt.SDMapBuilder
 import id.walt.services.vc.JsonLdCredentialService
 import id.walt.signatory.ProofConfig
+import io.javalin.http.BadRequestResponse
 import io.javalin.http.ContentType
 import io.javalin.http.Context
 import io.javalin.plugin.openapi.dsl.document
@@ -24,6 +27,11 @@ data class PresentVcRequest(
     val holderDid: String,
     val domain: String?,
     val challenge: String?
+)
+
+data class SignVCRequest(
+    val vc: String,
+    val config: ProofConfig
 )
 
 @Serializable
@@ -88,6 +96,23 @@ object VcController {
         it.summary("Present VC").operationId("presentVc").addTagsItem("Verifiable Credentials")
     }.body<PresentVcRequest> { it.description("Defines the VC to be presented") }
         .json<String>("200") { it.description("The signed presentation") }
+
+    fun sign(ctx: Context) {
+        val req = KlaxonWithConverters().parse<SignVCRequest>(ctx.body()) ?: throw BadRequestResponse("Cannot parse SignVCRequest body")
+        
+        ctx.result(
+            credentialService.sign(req.vc, req.config)
+        )
+    }
+
+    fun signDocs() = document().operation {
+        it.summary("Sign VC").operationId("signVc").addTagsItem("Verifiable Credentials").description(
+            "This call creates a W3C Verifiable Credential. Note that the <b>issuerDid</b>, and the <b>subjectDid</b>, are mandatory parameters. All other parameters are optional. <br><br> This is a example request, that also demonstrates how to populate the credential with custom data: the <br><br>{<br>" + "  \"config\": {<br>" + " &nbsp;&nbsp;&nbsp;&nbsp;   \"issuerDid\": \"did:ebsi:zuathxHtXTV8psijTjtuZD7\",<br>" + " &nbsp;&nbsp;&nbsp;&nbsp;   \"subjectDid\": \"did:key:z6MkwfgBDSMRqXaJtw5DjhkJdDsDmRNSrvrM1L6UMBDtvaSX\",<br>" + " &nbsp;&nbsp;&nbsp;&nbsp; \"selectiveDisclosure\": \n" +
+                    SDMapBuilder().addField("credentialSubject", false, SDMapBuilder().addField("firstName", true).build()).build().toJSON().toString() + "\n" +
+                    "<br>},<br>" + "  \"credentialData\": {<br>" + " &nbsp;&nbsp;&nbsp;&nbsp;   \"credentialSubject\": {<br>" + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;     \"firstName\": \"Severin\"<br>" + " &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   }<br>" + " &nbsp;&nbsp;&nbsp;&nbsp; }<br>" + "}<br>"
+        )
+    }.body<String>()
+    { it.description("SignVCRequest: vc: String, config: ProofConfig") }.json<String>("200")
 
     fun verify(ctx: Context) {
         val verifyVcReq = ctx.bodyAsClass(VerifyVcRequest::class.java)
