@@ -32,7 +32,7 @@ dependencies {
     // Crypto
     api("com.google.crypto.tink:tink:1.10.0")
     api("info.weboftrust:ld-signatures-java:1.11.0")
-    api("decentralized-identity:jsonld-common-java:1.11.0")
+    api("decentralized-identity:jsonld-common-java:1.14.0")
     implementation("com.goterl:lazysodium-java:5.1.4")
     implementation("net.java.dev.jna:jna:5.13.0")
     implementation("com.github.multiformats:java-multibase:v1.1.1")

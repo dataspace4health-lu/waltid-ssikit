@@ -212,12 +212,12 @@ open class WaltIdJsonLdCredentialService : JsonLdCredentialService() {
             log.debug { "Loaded ${verificatioResults.count() + 1}. Json LD verifier with signature suite: ${verifier.signatureSuite}" }
 
             val verificatioResult = try {
-                verifier.verify(jsonLdObject)
+                verifier.verify(jsonLdObject, ldProof)
             } catch (ldExc: JsonLDException) {
                 if (ldExc.code == JsonLdErrorCode.LOADING_REMOTE_CONTEXT_FAILED) {
                     // if JSON LD remote context failed to load, retry once
                     log.warn { "${verificatioResults.count() + 1}. JSON LD remote context failed to load, retrying once..." }
-                    verifier.verify(jsonLdObject)
+                    verifier.verify(jsonLdObject, ldProof)
                 } else {
                     throw ldExc
                 }
