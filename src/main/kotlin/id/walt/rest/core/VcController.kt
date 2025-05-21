@@ -2,6 +2,7 @@ package id.walt.rest.core
 
 import id.walt.common.KlaxonWithConverters
 import id.walt.credentials.w3c.toPresentableCredential
+import id.walt.credentials.w3c.VerifiableCredential
 import id.walt.sdjwt.SDMapBuilder
 import id.walt.services.vc.JsonLdCredentialService
 import id.walt.signatory.ProofConfig
@@ -99,9 +100,13 @@ object VcController {
 
     fun sign(ctx: Context) {
         val req = KlaxonWithConverters().parse<SignVCRequest>(ctx.body()) ?: throw BadRequestResponse("Cannot parse SignVCRequest body")
-        
+        val credential = VerifiableCredential.fromJson(req.vc)
+        if ("VerifiableCredential" !in credential.type || "verifiableCredential" in credential.properties) {
+            throw BadRequestResponse("The credential supplied must be a Verifiable Crdential.")
+        }
+
         ctx.result(
-            credentialService.sign(req.vc, req.config)
+            credentialService.sign(credential.toString(), req.config)
         )
     }
 
