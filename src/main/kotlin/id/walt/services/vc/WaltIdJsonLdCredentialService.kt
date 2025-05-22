@@ -169,17 +169,10 @@ open class WaltIdJsonLdCredentialService : JsonLdCredentialService() {
     override fun verify(vcOrVp: String): VerificationResult {
         val vcObj = vcOrVp.toVerifiableCredential()
         val issuer = vcObj.issuerId ?: throw NoSuchElementException("No issuer DID found for VC or VP")
-        val vm = vcObj.proof?.verificationMethod ?: issuer
 
         if (!DidService.importKeys(issuer)) {
             throw IllegalArgumentException("Could not resolve verification keys")
         }
-
-        log.debug { "Loading verification key for:  $vm" }
-
-        val publicKey = keyStore.load(vm)
-
-        log.debug { "Verification key for:  $vm is: $publicKey" }
 
         val confLoader = documentLoaderService.documentLoader as ConfigurableDocumentLoader
 
@@ -203,6 +196,10 @@ open class WaltIdJsonLdCredentialService : JsonLdCredentialService() {
         val verificatioResults = mutableListOf<Boolean>()
         ldProofs.forEach {
             val ldProof = it
+
+            log.debug { "Loading verification key for: ${ldProof.verificationMethod}" }
+            val publicKey = keyStore.load(ldProof.verificationMethod.toString())
+            log.debug { "Verification key for: ${ldProof.verificationMethod} is: $publicKey" }
 
             val ldSignatureType = LdSignatureType.valueOf(ldProof.type)
 
