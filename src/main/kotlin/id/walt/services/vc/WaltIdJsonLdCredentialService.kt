@@ -194,9 +194,16 @@ open class WaltIdJsonLdCredentialService : JsonLdCredentialService() {
         }
         
         val verificatioResults = mutableListOf<Boolean>()
-        ldProofs.asReversed().forEach {
-            val ldProof = it
-
+        for (i in ldProofs.indices.reversed()) {
+            val ldProof = ldProofs[i]
+            
+            // LdProof.removeFromJsonLdObject(jsonLdObject)
+            // val proofsToVerify = ldProofs.take(i)
+            // proofsToVerify?.forEach {
+            //     log.debug { "${ldProofs.count() - verificatioResults.count()}. adding proof to proofset" }
+            //     it.addToJsonLDObject(jsonLdObject)
+            // }
+            
             log.debug { "${ldProofs.count() - verificatioResults.count()}. Loading verification key for: ${ldProof.verificationMethod}" }
             val publicKey = keyStore.load(ldProof.verificationMethod.toString())
             log.debug { "${ldProofs.count() - verificatioResults.count()}. Verification key for: ${ldProof.verificationMethod} is: $publicKey" }
