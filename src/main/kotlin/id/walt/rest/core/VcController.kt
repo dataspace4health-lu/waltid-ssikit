@@ -106,7 +106,7 @@ object VcController {
         }
 
         ctx.result(
-            credentialService.sign(credential.toString(), req.config)
+            credentialService.sign(req.vc, req.config)
         )
     }
 

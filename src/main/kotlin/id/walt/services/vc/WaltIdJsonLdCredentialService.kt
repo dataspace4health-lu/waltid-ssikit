@@ -197,29 +197,29 @@ open class WaltIdJsonLdCredentialService : JsonLdCredentialService() {
         ldProofs.asReversed().forEach {
             val ldProof = it
 
-            log.debug { "${verificatioResults.count() + 1}. Loading verification key for: ${ldProof.verificationMethod}" }
+            log.debug { "${ldProofs.count() - verificatioResults.count()}. Loading verification key for: ${ldProof.verificationMethod}" }
             val publicKey = keyStore.load(ldProof.verificationMethod.toString())
-            log.debug { "${verificatioResults.count() + 1}. Verification key for: ${ldProof.verificationMethod} is: $publicKey" }
+            log.debug { "${ldProofs.count() - verificatioResults.count()}. Verification key for: ${ldProof.verificationMethod} is: $publicKey" }
 
             val ldSignatureType = LdSignatureType.valueOf(ldProof.type)
 
             val verifier = selectLdVerifier(ldSignatureType, publicKey)
 
-            log.debug { "${verificatioResults.count() + 1}. Loaded Json LD verifier with signature suite: ${verifier.signatureSuite}" }
+            log.debug { "${ldProofs.count() - verificatioResults.count()}. Loaded Json LD verifier with signature suite: ${verifier.signatureSuite}" }
 
             val verificatioResult = try {
                 verifier.verify(jsonLdObject, ldProof)
             } catch (ldExc: JsonLDException) {
                 if (ldExc.code == JsonLdErrorCode.LOADING_REMOTE_CONTEXT_FAILED) {
                     // if JSON LD remote context failed to load, retry once
-                    log.warn { "${verificatioResults.count() + 1}. JSON LD remote context failed to load, retrying once..." }
+                    log.warn { "${ldProofs.count() - verificatioResults.count()}. JSON LD remote context failed to load, retrying once..." }
                     verifier.verify(jsonLdObject, ldProof)
                 } else {
                     throw ldExc
                 }
             }
 
-            log.debug { "${verificatioResults.count() + 1}. Json LD verifier returned: $verificatioResult" }
+            log.debug { "${ldProofs.count() - verificatioResults.count()}. Json LD verifier returned: $verificatioResult" }
             verificatioResults.add(verificatioResult)
         }
         
