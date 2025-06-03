@@ -21,7 +21,6 @@ repositories {
     //jcenter()
     maven("https://jitpack.io")
     maven("https://maven.walt.id/repository/waltid/")
-    maven("https://maven.walt.id/repository/waltid-ssi-kit/")
     maven("https://s01.oss.sonatype.org/content/repositories/snapshots/")
 
     maven("https://repo.danubetech.com/repository/maven-public/")
