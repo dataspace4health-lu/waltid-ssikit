@@ -15,8 +15,12 @@ open class VerifiableCredential internal constructor(
     var validFrom: String? = null,
     var expirationDate: String? = null,
     var proof: W3CProof? = null,
+    // Workaround to be able to handle proof as array in the Core API
+    var proofMulti: List<W3CProof>? = null,
     var credentialSchema: W3CCredentialSchema? = null,
     var credentialSubject: W3CCredentialSubject? = null,
+    // Workaround to be able to handle credentialSubject as array in the Core API
+    var credentialSubjectMulti: List<W3CCredentialSubject>? = null,
     override val properties: Map<String, Any?> = mapOf(),
     var sdJwt: SDJwt? = null,
     var selectiveDisclosure: SDMap? = null
@@ -37,10 +41,16 @@ open class VerifiableCredential internal constructor(
         validFrom = jsonObject["validFrom"]?.jsonPrimitive?.contentOrNull,
         expirationDate = jsonObject["expirationDate"]?.jsonPrimitive?.contentOrNull,
         proof = jsonObject["proof"]?.let { it as? JsonObject }?.let { W3CProof.fromJsonObject(it) },
+        // Workaround to be able to handle proof as array in the Core API
+        proofMulti = jsonObject["proof"]?.let { it as? JsonArray }
+            ?.mapNotNull { entry -> entry.let { it as? JsonObject }?.let { W3CProof.fromJsonObject(it) } },
         credentialSchema = jsonObject["credentialSchema"]?.let { it as? JsonObject }
             ?.let { W3CCredentialSchema.fromJsonObject(it) },
         credentialSubject = jsonObject["credentialSubject"]?.let { it as? JsonObject }
             ?.let { W3CCredentialSubject.fromJsonObject(it) },
+        // Workaround to be able to handle credentialSubject as array in the Core API
+        credentialSubjectMulti = jsonObject["credentialSubject"]?.let { it as? JsonArray }
+            ?.mapNotNull { entry -> entry.let { it as? JsonObject }?.let { W3CCredentialSubject.fromJsonObject(it) } },
         properties = jsonObject.filterKeys { k -> !PREDEFINED_PROPERTY_KEYS.contains(k) }
             .mapValues { entry -> JsonConverter.fromJsonElement(entry.value) }
     )
@@ -69,8 +79,16 @@ open class VerifiableCredential internal constructor(
         validFrom?.let { put("validFrom", JsonConverter.toJsonElement(it)) }
         expirationDate?.let { put("expirationDate", JsonConverter.toJsonElement(it)) }
         proof?.let { put("proof", it.toJsonObject()) }
+        // Workaround to be able to handle proof as array in the Core API
+        proofMulti?.let { put("proof", buildJsonArray {
+            proofMulti?.forEach { add(it.toJsonObject()) }
+        })}
         credentialSchema?.let { put("credentialSchema", it.toJsonObject()) }
         credentialSubject?.let { put("credentialSubject", it.toJsonObject()) }
+        // Workaround to be able to handle credentialSubject as array in the Core API
+        credentialSubjectMulti?.let { put("credentialSubject", buildJsonArray {
+            credentialSubjectMulti?.forEach { add(it.toJsonObject()) }
+        })}
         properties.keys.forEach { key ->
             put(key, JsonConverter.toJsonElement(properties[key]))
         }
