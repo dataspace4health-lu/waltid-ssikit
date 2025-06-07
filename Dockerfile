@@ -1,6 +1,6 @@
 ### Configuration
 
-# set --build-args SKIP_TESTS=true to use
+# set --build-arg SKIP_TESTS=true to use
 ARG SKIP_TESTS
 
 # --- dos2unix-env    # convert line endings from Windows machines
@@ -17,7 +17,12 @@ ARG SKIP_TESTS
 
 WORKDIR /appbuild
 
-COPY . /appbuild
+# COPY . /appbuild
+# The application must be built before beeing able to grenerate
+# this docker image
+COPY ./build/install/waltid-ssikit /appbuild/build/install/waltid-ssikit
+COPY ./service-matrix.properties /appbuild/service-matrix.properties
+COPY ./config /appbuild/config
 
 # copy converted Windows line endings files
 COPY --from=dos2unix-env /convert/gradlew .
@@ -26,10 +31,10 @@ COPY --from=dos2unix-env /convert/*.pem src/test/resources/key/
 # cache Gradle dependencies
 VOLUME /home/gradle/.gradle
 
-RUN if [ -z "$SKIP_TESTS" ]; \
-    then echo "* Running full build" && ./gradlew -i clean build installDist; \
-    else echo "* Building but skipping tests" && ./gradlew -i clean installDist -x test; \
-    fi
+# RUN if [ -z "$SKIP_TESTS" ]; \
+#     then echo "* Running full build" && ./gradlew -i clean build installDist; \
+#     else echo "* Building but skipping tests" && ./gradlew -i clean installDist -x test; \
+#     fi
 
 # --- opa-env
 FROM docker.io/openpolicyagent/opa:0.50.2-static as opa-env
