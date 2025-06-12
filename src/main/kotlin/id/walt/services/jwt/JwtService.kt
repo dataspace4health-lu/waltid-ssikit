@@ -29,7 +29,7 @@ open class JwtService : WaltIdService(), JWTCryptoProvider {
         payload: String? = null
     ): String = implementation.sign(keyAlias, payload)
 
-    override fun sign(payload: JsonObject, keyID: String?, typ: String): String {
+    override fun sign(payload: JsonObject, keyID: String?): String {
         if(keyID == null) {
             throw Exception("KeyID not provided")
         }
