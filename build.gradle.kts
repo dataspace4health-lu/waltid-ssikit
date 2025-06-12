@@ -20,7 +20,7 @@ repositories {
     mavenCentral()
     //jcenter()
     maven("https://jitpack.io")
-    maven("https://maven.walt.id/repository/waltid/")
+    maven("https://maven.waltid.dev/releases")
     maven("https://s01.oss.sonatype.org/content/repositories/snapshots/")
 
     maven("https://repo.danubetech.com/repository/maven-public/")
@@ -39,7 +39,7 @@ dependencies {
     implementation("com.microsoft.azure:azure-client-authentication:1.7.14")
     implementation("com.nimbusds:nimbus-jose-jwt:9.31")
     implementation("com.nimbusds:oauth2-oidc-sdk:10.11") // changes to authorization_details in 10.12+ not supported
-    implementation("id.walt:waltid-sd-jwt-jvm:1.2306191408.0")
+    implementation("id.walt:waltid-sdjwt-jvm:0.4.1")
 
     implementation("org.bouncycastle:bcprov-jdk18on:1.76")
     implementation("org.bouncycastle:bcpkix-jdk18on:1.76")
