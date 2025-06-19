@@ -24,7 +24,7 @@ pipeline {
         stage("Clone ssikit") {
             steps {
                 script {
-                    ms.setupSsiKitKitRepo()
+                    ms.setupSSIKitRepo()
                 }
             }
         }
