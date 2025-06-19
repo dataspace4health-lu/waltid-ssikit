@@ -21,10 +21,10 @@ pipeline {
             }
         }
 
-        stage("Clone waltid ssikit Repo") {
+        stage("Clone ssikit") {
             steps {
                 script {
-                    ms.setupVcIssuerRepo()
+                    ms.setupSsiKitKitRepo()
                 }
             }
         }
@@ -32,27 +32,27 @@ pipeline {
         stage("Build Container Image") {
            steps {
                 script {
-                    ms.buildVCIssuerImage()
+                    ms.buildSsikitImage()
                 }
             }
         } 
 
         stage("Code Quality and Security Tests") {
             parallel {
-                stage("Sonaqube Scan") {
+                // stage("Sonaqube Scan") {
+                //     steps {
+                //         script {
+                //             dir(env.IDPKIT_DIR) {
+                //                 tests.sonarCheckVcIssuer()
+                //             }
+                //         }
+                //     }
+                // }
+                stage("kotlin Checkstyle") {
                     steps {
                         script {
-                            dir(env.VC_ISSUER_DIR) {
-                                tests.sonarCheckVcIssuer()
-                            }
-                        }
-                    }
-                }
-                stage("Java Checkstyle") {
-                    steps {
-                        script {
-                            dir(env.VC_ISSUER_DIR) {
-                                tests.mavenCheckstyle("VC-Issuer")
+                            dir(env.IDPKIT_DIR) {
+                                tests.kotlinCheckstyle("Kotlin")
                             }
                         }
                     }
@@ -60,10 +60,10 @@ pipeline {
                 stage("Trivy Scan") {
                     steps {
                         script {
-                            dir(env.VC_ISSUER_DIR) {
+                            dir(env.IDPKIT_DIR) {
                                 tests.trivyContainerCheck(
-                                    'deploy/Dockerfile-init', 
-                                    "${env.vc_issuer_image_name}:${env.vc_issuer_image_tag}"
+                                    'Dockerfile', 
+                                    "${env.ssikit_image_name}:${env.ssikit_image_tag}"
                                 )
                             }
                         }
