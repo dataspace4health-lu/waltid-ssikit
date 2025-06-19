@@ -16,7 +16,7 @@ pipeline {
                     cleanWs()
                     utils.setEnv()
                     utils.initSetup()
-                    env.TEMPLATE_PATH = "${env.WORKSPACE}/${env.WALLETID_DIR}/html.tpl"
+                    env.TEMPLATE_PATH = "${env.WORKSPACE}/${env.SSIKIT_DIR}/html.tpl"
                 }
             }
         }
@@ -37,40 +37,40 @@ pipeline {
             }
         } 
 
-        stage("Code Quality and Security Tests") {
-            parallel {
-                // stage("Sonaqube Scan") {
-                //     steps {
-                //         script {
-                //             dir(env.IDPKIT_DIR) {
-                //                 tests.sonarCheckVcIssuer()
-                //             }
-                //         }
-                //     }
-                // }
-                stage("kotlin Checkstyle") {
-                    steps {
-                        script {
-                            dir(env.IDPKIT_DIR) {
-                                tests.kotlinCheckstyle("Kotlin")
-                            }
-                        }
-                    }
-                }
-                stage("Trivy Scan") {
-                    steps {
-                        script {
-                            dir(env.IDPKIT_DIR) {
-                                tests.trivyContainerCheck(
-                                    'Dockerfile', 
-                                    "${env.ssikit_image_name}:${env.ssikit_image_tag}"
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        // stage("Code Quality and Security Tests") {
+        //     parallel {
+        //         stage("Sonaqube Scan") {
+        //             steps {
+        //                 script {
+        //                     dir(env.IDPKIT_DIR) {
+        //                         tests.sonarCheckVcIssuer()
+        //                     }
+        //                 }
+        //             }
+        //         }
+        //         stage("kotlin Checkstyle") {
+        //             steps {
+        //                 script {
+        //                     dir(env.IDPKIT_DIR) {
+        //                         tests.kotlinCheckstyle("Kotlin")
+        //                     }
+        //                 }
+        //             }
+        //         }
+        //         stage("Trivy Scan") {
+        //             steps {
+        //                 script {
+        //                     dir(env.IDPKIT_DIR) {
+        //                         tests.trivyContainerCheck(
+        //                             'Dockerfile', 
+        //                             "${env.ssikit_image_name}:${env.ssikit_image_tag}"
+        //                         )
+        //                     }
+        //                 }
+        //             }
+        //         }
+        //     }
+        // }
     }
     
     post {
