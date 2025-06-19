@@ -76,7 +76,7 @@ pipeline {
     post {
         always {
             script {
-                ms.deleteImage(env.VC_ISSUER_IMG_FILE)
+                ms.deleteImage(env.SSIKIT_IMG_FILE)
                 cleanWs()
             }
         }
