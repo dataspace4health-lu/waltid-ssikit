@@ -8,6 +8,11 @@ echo "Starting custom build for waltid-ssikit..."
 # Make gradlew executable (in case it's not)
 chmod +x ./gradlew
 
+# Backup original settings.gradle.kts and create a temporary one without includeBuild
+echo "Creating temporary settings.gradle.kts without includeBuild statements..."
+cp settings.gradle.kts settings.gradle.kts.backup
+echo 'rootProject.name = "waltid-ssikit"' > settings.gradle.kts
+
 # Clean previous builds
 echo "Cleaning previous builds..."
 ./gradlew clean
@@ -15,6 +20,10 @@ echo "Cleaning previous builds..."
 # Build the application and create distribution
 echo "Building application and creating distribution..."
 ./gradlew installDist
+
+# Restore original settings.gradle.kts
+echo "Restoring original settings.gradle.kts..."
+mv settings.gradle.kts.backup settings.gradle.kts
 
 # Verify that the build artifacts exist
 if [ ! -d "./build/install/waltid-ssikit" ]; then
