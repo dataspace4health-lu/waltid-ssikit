@@ -1,4 +1,4 @@
-@Library(value="ds4h@task-457", changelog=false) _
+@Library(value="ds4h@task-499", changelog=false) _
 
 properties([
     parameters([
@@ -9,7 +9,6 @@ properties([
 ])
 
 dockerImagePipeline(
-    SONAR_PROJECT_KEY: 'waltid-ssikit',
     NODE_NAME: params.NODE_NAME,
     BRANCH: params.BRANCH,
     CUSTOM_BUILD_SCRIPT: './build.sh',
