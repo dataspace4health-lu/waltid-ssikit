@@ -43,6 +43,7 @@ cd waltid-sd-jwt
 git checkout main
 ls -al 
 ./gradlew publishToMavenLocal
+cd ..
 
 git clone git@ssh.dev.azure.com:v3/Dataspace4Health/DS4H/waltid-servicematrix
 cd waltid-servicematrix
