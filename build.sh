@@ -37,8 +37,8 @@ set -e  # Exit on any error
 pwd
 ls -al
 
-mkdir deps
-cd deps 
+mkdir repos
+cd repos 
 
 git clone git@ssh.dev.azure.com:v3/Dataspace4Health/DS4H/waltid-sd-jwt
 cd waltid-sd-jwt
@@ -52,5 +52,15 @@ git checkout main
 ./gradlew publishToMavenLocal
 cd ..
 
-cd ..
+COMMIT=$(git rev-parse HEAD)
+git clone git@ssh.dev.azure.com:v3/Dataspace4Health/DS4H/waltid-ssikit
+cd waltid-ssikit
+git checkout $COMMIT
 ./gradlew -i clean installDist -x test
+cd ..
+
+cd ..
+
+cp -r ./repos/waltid-ssikit/build/install/waltid-ssikit /appbuild/build/install/waltid-ssikit
+cp ./repos/waltid-ssikit/service-matrix.properties /appbuild/service-matrix.properties
+cp -r ./repos/waltid-ssikit/config /appbuild/config
