@@ -3,33 +3,52 @@
 # Custom build script for waltid-ssikit
 set -e  # Exit on any error
 
-echo "Starting custom build for waltid-ssikit..."
+# echo "Starting custom build for waltid-ssikit..."
 
-# Make gradlew executable (in case it's not)
-chmod +x ./gradlew
+# # Make gradlew executable (in case it's not)
+# chmod +x ./gradlew
 
-# Backup original settings.gradle.kts and create a temporary one without includeBuild
-echo "Creating temporary settings.gradle.kts without includeBuild statements..."
-cp settings.gradle.kts settings.gradle.kts.backup
-echo 'rootProject.name = "waltid-ssikit"' > settings.gradle.kts
+# # Backup original settings.gradle.kts and create a temporary one without includeBuild
+# echo "Creating temporary settings.gradle.kts without includeBuild statements..."
+# cp settings.gradle.kts settings.gradle.kts.backup
+# echo 'rootProject.name = "waltid-ssikit"' > settings.gradle.kts
 
-# Clean previous builds
-echo "Cleaning previous builds..."
-./gradlew clean
+# # Clean previous builds
+# echo "Cleaning previous builds..."
+# ./gradlew clean
 
-# Build the application and create distribution
-echo "Building application and creating distribution..."
-./gradlew installDist
+# # Build the application and create distribution
+# echo "Building application and creating distribution..."
+# ./gradlew installDist
 
-# Restore original settings.gradle.kts
-echo "Restoring original settings.gradle.kts..."
-mv settings.gradle.kts.backup settings.gradle.kts
+# # Restore original settings.gradle.kts
+# echo "Restoring original settings.gradle.kts..."
+# mv settings.gradle.kts.backup settings.gradle.kts
 
-# Verify that the build artifacts exist
-if [ ! -d "./build/install/waltid-ssikit" ]; then
-    echo "ERROR: Build failed - distribution directory not found!"
-    exit 1
-fi
+# # Verify that the build artifacts exist
+# if [ ! -d "./build/install/waltid-ssikit" ]; then
+#     echo "ERROR: Build failed - distribution directory not found!"
+#     exit 1
+# fi
 
-echo "Build completed successfully!"
-echo "Build artifacts available at: ./build/install/waltid-ssikit"
+# echo "Build completed successfully!"
+# echo "Build artifacts available at: ./build/install/waltid-ssikit"
+
+mkdir deps
+cd deps
+
+git clone git@ssh.dev.azure.com:v3/Dataspace4Health/DS4H/waltid-sd-jwt
+git checkout main
+
+cd waltid-sd-jwt
+./gradlew publishToMavenLocal
+
+git clone git@ssh.dev.azure.com:v3/Dataspace4Health/DS4H/waltid-servicematrix
+git checkout main
+
+cd waltid-servicematrix
+./gradlew publishToMavenLocal
+
+cd ..
+
+./gradlew -i clean installDist -x test
