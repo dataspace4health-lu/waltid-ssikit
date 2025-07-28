@@ -61,6 +61,5 @@ cd ..
 
 cd ..
 
-cp -r ./repos/waltid-ssikit/build/install/waltid-ssikit /appbuild/build/install/waltid-ssikit
-cp ./repos/waltid-ssikit/service-matrix.properties /appbuild/service-matrix.properties
-cp -r ./repos/waltid-ssikit/config /appbuild/config
+mkdir -p ./build/install/waltid-ssikit
+cp -r ./repos/waltid-ssikit/build/install/waltid-ssikit ./build/install/waltid-ssikit
