@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Custom build script for waltid-ssikit
-set -xe  # Exit on any error
+set -e  # Exit on any error
 
 # echo "Starting custom build for waltid-ssikit..."
 
@@ -35,22 +35,19 @@ set -xe  # Exit on any error
 # echo "Build artifacts available at: ./build/install/waltid-ssikit"
 
 mkdir deps
-cd deps
-ls -al 
+cd deps 
 
 git clone git@ssh.dev.azure.com:v3/Dataspace4Health/DS4H/waltid-sd-jwt
 cd waltid-sd-jwt
 git checkout main
-ls -al 
 ./gradlew publishToMavenLocal
 cd ..
 
 git clone git@ssh.dev.azure.com:v3/Dataspace4Health/DS4H/waltid-servicematrix
 cd waltid-servicematrix
-git checkout main
-ls -al 
+git checkout main 
 ./gradlew publishToMavenLocal
+cd ..
 
-cd ../../
-
+cd ..
 ./gradlew -i clean installDist -x test
