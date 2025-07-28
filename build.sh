@@ -34,6 +34,9 @@ set -e  # Exit on any error
 # echo "Build completed successfully!"
 # echo "Build artifacts available at: ./build/install/waltid-ssikit"
 
+pwd
+ls -al
+
 mkdir deps
 cd deps 
 
