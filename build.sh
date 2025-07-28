@@ -63,3 +63,4 @@ cd ..
 
 mkdir -p ./build/install/waltid-ssikit
 cp -r ./repos/waltid-ssikit/build/install/waltid-ssikit ./build/install/waltid-ssikit
+rm -rf ./repos
