@@ -76,7 +76,11 @@ echo "Build waltid-servicematrix"
 mvn install:install-file -Dfile=build/libs/WaltID-ServiceMatrix-$SERVICE_MATRIX_VERSION.jar -DgroupId=id.walt -DartifactId=WaltID-ServiceMatrix -Dversion=$SERVICE_MATRIX_VERSION -Dpackaging=jar -DlocalRepositoryPath=../../.m2/repository
 cd ..
 
-cd ..
+mkdir -p waltid-ssikit
+find ../ -mindepth 1 -maxdepth 1 ! -name 'repos' -exec cp -r {} waltid-ssikit/ \;
+cd waltid-ssikit
 echo "Build waltid-ssikit"
 ./gradlew -i clean installDist -x test
+
+cd ..
 rm -rf ./repos
