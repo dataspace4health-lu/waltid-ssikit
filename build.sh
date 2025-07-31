@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Custom build script for waltid-ssikit
-set -xe  # Exit on any error
+set -e  # Exit on any error
 
 # Default value for the hash variable
 GIT_HOST="https://dev.azure.com/Dataspace4Health/DS4H/_git"
