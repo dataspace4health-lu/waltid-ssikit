@@ -81,7 +81,8 @@ find ../ -mindepth 1 -maxdepth 1 ! -name 'repos' -exec cp -r {} waltid-ssikit/ \
 cd waltid-ssikit
 echo "Build waltid-ssikit"
 ./gradlew -i clean installDist -x test
-cp -r ./build/install/waltid-ssikit ../../build/install/waltid-ssikit
+mkdir -p ../../build/install
+# cp -r ./build/install/waltid-ssikit ../../build/install
 
 cd ..
-rm -rf ./repos
+# rm -rf ./repos
