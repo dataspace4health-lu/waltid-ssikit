@@ -30,6 +30,7 @@ while [[ $# -ge 0 &&  $# -lt 3 ]]; do
         exit 1
       fi
 
+      export GIT_SSH_COMMAND="ssh -i $GIT_TOKEN -o StrictHostKeyChecking=accept-new"
       GIT_HOST="git@ssh.dev.azure.com:v3/Dataspace4Health/DS4H"
       break
       ;;
