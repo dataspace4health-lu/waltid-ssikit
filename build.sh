@@ -3,8 +3,7 @@
 # Custom build script for waltid-ssikit
 set -e  # Exit on any error
 
-read -p "ANTONIO $GIT_SSH_COMMAND"
-echo
+echo "ANTONIO $GIT_SSH_COMMAND"
 
 # Default values
 GIT_HOST="https://dev.azure.com/Dataspace4Health/DS4H/_git"
