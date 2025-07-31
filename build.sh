@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Custom build script for waltid-ssikit
-set -e  # Exit on any error
+set -xe  # Exit on any error
 
 # Default value for the hash variable
 GIT_HOST="https://dev.azure.com/Dataspace4Health/DS4H/_git"
@@ -10,6 +10,7 @@ GIT_HOST="https://dev.azure.com/Dataspace4Health/DS4H/_git"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --ssh)
+      SSH=true
       GIT_HOST="git@ssh.dev.azure.com:v3/Dataspace4Health/DS4H"
       shift 1
       ;;
@@ -25,7 +26,7 @@ while [[ $# -gt 0 ]]; do
 done
 
 # Use the ssh
-if [[ -n $ssh ]]; then
+if [[ -n $SSH ]]; then
   echo "Using ssh"
 else
   read -sp "Password for '$GIT_HOST': " token
