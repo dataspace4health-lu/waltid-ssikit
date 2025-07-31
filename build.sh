@@ -60,7 +60,7 @@ fi
 
 echo "Build waltid-sd-jwt"
 ./gradlew assemble
-mvn install:install-file -Dfile=build/libs/waltid-sd-jwt-jvm-$SD_JWT_VERSION.jar -DgroupId=id.walt -DartifactId=waltid-sd-jwt-jvm -Dversion=$SD_JWT_VERSION -Dpackaging=jar -DlocalRepositoryPath=../../.m2/repository
+/usr/bin/mvn install:install-file -Dfile=build/libs/waltid-sd-jwt-jvm-$SD_JWT_VERSION.jar -DgroupId=id.walt -DartifactId=waltid-sd-jwt-jvm -Dversion=$SD_JWT_VERSION -Dpackaging=jar -DlocalRepositoryPath=../../.m2/repository
 cd ..
 
 echo "Cloning repo waltid-servicematrix"
@@ -73,7 +73,7 @@ if git rev-parse "refs/tags/$SERVICE_MATRIX_VERSION" >/dev/null 2>&1; then
 fi
 echo "Build waltid-servicematrix"
 ./gradlew assemble
-mvn install:install-file -Dfile=build/libs/WaltID-ServiceMatrix-$SERVICE_MATRIX_VERSION.jar -DgroupId=id.walt -DartifactId=WaltID-ServiceMatrix -Dversion=$SERVICE_MATRIX_VERSION -Dpackaging=jar -DlocalRepositoryPath=../../.m2/repository
+/usr/bin/mvn install:install-file -Dfile=build/libs/WaltID-ServiceMatrix-$SERVICE_MATRIX_VERSION.jar -DgroupId=id.walt -DartifactId=WaltID-ServiceMatrix -Dversion=$SERVICE_MATRIX_VERSION -Dpackaging=jar -DlocalRepositoryPath=../../.m2/repository
 cd ..
 
 cd ..
