@@ -23,6 +23,9 @@ repositories {
     maven("https://s01.oss.sonatype.org/content/repositories/snapshots/")
 
     maven("https://repo.danubetech.com/repository/maven-public/")
+    maven {
+        url = uri("./.m2/repository")
+    }
     mavenLocal()
 }
 
