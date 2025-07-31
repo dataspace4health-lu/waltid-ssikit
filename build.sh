@@ -11,7 +11,7 @@ case "$1" in
   "")
     ;&
   --http)
-    if [[ -n "$2" && "$2" != --* ]]; then
+    if [[ -n "$2" ]]; then
       GIT_TOKEN=$2
     else
       read -sp "Password for '$GIT_HOST': " GIT_TOKEN
@@ -21,7 +21,7 @@ case "$1" in
     GIT_HOST="${GIT_HOST/https:\/\//https:\/\/$GIT_TOKEN@}"
     ;;
   --ssh)
-    if [[ -n "$2" && "$2" != --* ]]; then
+    if [[ -n "$2" ]]; then
       GIT_TOKEN=$2
     else
       echo "The SSH connection need the key path."
@@ -64,7 +64,7 @@ if git rev-parse "refs/tags/$SD_JWT_VERSION" >/dev/null 2>&1; then
     git checkout "$SD_JWT_VERSION"
 fi
 echo "Build waltid-sd-jwt"
-./build.sh $1 $2
+./build.sh $1 $GIT_TOKEN
 mvn install:install-file -Dfile=build/libs/waltid-sd-jwt-jvm-$SD_JWT_VERSION.jar -DgroupId=id.walt -DartifactId=waltid-sd-jwt-jvm -Dversion=$SD_JWT_VERSION -Dpackaging=jar -DlocalRepositoryPath=../../.m2/repository
 cd ..
 
@@ -77,7 +77,7 @@ if git rev-parse "refs/tags/$SERVICE_MATRIX_VERSION" >/dev/null 2>&1; then
     git checkout "$SERVICE_MATRIX_VERSION"
 fi
 echo "Build waltid-servicematrix"
-./build.sh $1 $2
+./build.sh $1 $GIT_TOKEN
 mvn install:install-file -Dfile=build/libs/WaltID-ServiceMatrix-$SERVICE_MATRIX_VERSION.jar -DgroupId=id.walt.servicematrix -DartifactId=WaltID-ServiceMatrix -Dversion=$SERVICE_MATRIX_VERSION -Dpackaging=jar -DlocalRepositoryPath=../../.m2/repository
 cd ..
 
