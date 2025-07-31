@@ -10,6 +10,7 @@ out
 # Maven
 log/
 target/
+.m2/
 
 # Gradle
 .gradle
