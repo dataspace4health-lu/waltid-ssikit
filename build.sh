@@ -3,8 +3,6 @@
 # Custom build script for waltid-ssikit
 set -e  # Exit on any error
 
-echo "ANTONIO $GIT_SSH_COMMAND"
-
 # Default values
 GIT_HOST="https://dev.azure.com/Dataspace4Health/DS4H/_git"
 
@@ -24,12 +22,6 @@ case "$1" in
     GIT_HOST="${GIT_HOST/https:\/\//https:\/\/$GIT_TOKEN@}"
     ;;
   --ssh)
-    # if [[ -n "$2" ]]; then
-    #   GIT_TOKEN=$2
-    # else
-    #   echo "The SSH connection need the key path."
-    #   exit 1
-    # fi
     GIT_TOKEN=
 
     # export GIT_SSH_COMMAND="ssh -i $GIT_TOKEN -o StrictHostKeyChecking=accept-new"
