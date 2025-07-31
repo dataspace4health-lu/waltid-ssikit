@@ -7,43 +7,39 @@ set -e  # Exit on any error
 GIT_HOST="https://dev.azure.com/Dataspace4Health/DS4H/_git"
 
 # Parse arguments
-while [[ $# -ge 0 &&  $# -lt 3 ]]; do
-  case "$1" in
-    "")
-      ;&
-    --http)
-      if [[ -n "$2" && "$2" != --* ]]; then
-        GIT_TOKEN=$2
-      else
-        read -sp "Password for '$GIT_HOST': " GIT_TOKEN
-        echo
-      fi
+case "$1" in
+  "")
+    ;&
+  --http)
+    if [[ -n "$2" && "$2" != --* ]]; then
+      GIT_TOKEN=$2
+    else
+      read -sp "Password for '$GIT_HOST': " GIT_TOKEN
+      echo
+    fi
 
-      GIT_HOST="${GIT_HOST/https:\/\//https:\/\/$GIT_TOKEN@}"
-      break
-      ;;
-    --ssh)
-      if [[ -n "$2" && "$2" != --* ]]; then
-        GIT_TOKEN=$2
-      else
-        echo "The SSH connection need the key path."
-        exit 1
-      fi
-
-      export GIT_SSH_COMMAND="ssh -i $GIT_TOKEN -o StrictHostKeyChecking=accept-new"
-      GIT_HOST="git@ssh.dev.azure.com:v3/Dataspace4Health/DS4H"
-      break
-      ;;
-    --help)
-      echo "Usage: $0 [--http|--ssh]"
-      exit 0
-      ;;
-    *)
-      echo "Unknown option: $1"
+    GIT_HOST="${GIT_HOST/https:\/\//https:\/\/$GIT_TOKEN@}"
+    ;;
+  --ssh)
+    if [[ -n "$2" && "$2" != --* ]]; then
+      GIT_TOKEN=$2
+    else
+      echo "The SSH connection need the key path."
       exit 1
-      ;;
-  esac
-done
+    fi
+
+    export GIT_SSH_COMMAND="ssh -i $GIT_TOKEN -o StrictHostKeyChecking=accept-new"
+    GIT_HOST="git@ssh.dev.azure.com:v3/Dataspace4Health/DS4H"
+    ;;
+  --help)
+    echo "Usage: $0 [--http|--ssh]"
+    exit 0
+    ;;
+  *)
+    echo "Unknown option: $1"
+    exit 1
+    ;;
+esac
 
 get_dependency_version() {
   dep_name=$1
