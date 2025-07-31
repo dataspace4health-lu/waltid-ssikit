@@ -18,6 +18,7 @@ case "$1" in
       echo
     fi
 
+    GIT_CON="--http"
     GIT_HOST="${GIT_HOST/https:\/\//https:\/\/$GIT_TOKEN@}"
     ;;
   --ssh)
@@ -29,6 +30,7 @@ case "$1" in
     fi
 
     export GIT_SSH_COMMAND="ssh -i $GIT_TOKEN -o StrictHostKeyChecking=accept-new"
+    GIT_CON="--ssh"
     GIT_HOST="git@ssh.dev.azure.com:v3/Dataspace4Health/DS4H"
     ;;
   --help)
@@ -64,7 +66,7 @@ if git rev-parse "refs/tags/$SD_JWT_VERSION" >/dev/null 2>&1; then
     git checkout "$SD_JWT_VERSION"
 fi
 echo "Build waltid-sd-jwt"
-./build.sh $1 $GIT_TOKEN
+./build.sh $GIT_CON $GIT_TOKEN
 mvn install:install-file -Dfile=build/libs/waltid-sd-jwt-jvm-$SD_JWT_VERSION.jar -DgroupId=id.walt -DartifactId=waltid-sd-jwt-jvm -Dversion=$SD_JWT_VERSION -Dpackaging=jar -DlocalRepositoryPath=../../.m2/repository
 cd ..
 
@@ -77,7 +79,7 @@ if git rev-parse "refs/tags/$SERVICE_MATRIX_VERSION" >/dev/null 2>&1; then
     git checkout "$SERVICE_MATRIX_VERSION"
 fi
 echo "Build waltid-servicematrix"
-./build.sh $1 $GIT_TOKEN
+./build.sh $GIT_CON $GIT_TOKEN
 mvn install:install-file -Dfile=build/libs/WaltID-ServiceMatrix-$SERVICE_MATRIX_VERSION.jar -DgroupId=id.walt.servicematrix -DartifactId=WaltID-ServiceMatrix -Dversion=$SERVICE_MATRIX_VERSION -Dpackaging=jar -DlocalRepositoryPath=../../.m2/repository
 cd ..
 
