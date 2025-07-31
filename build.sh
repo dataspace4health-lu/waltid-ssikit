@@ -56,9 +56,9 @@ if git rev-parse "refs/tags/$SD_JWT_VERSION" >/dev/null 2>&1; then
     echo "Tag '$SD_JWT_VERSION' exists. Checking out..."
     git checkout "$SD_JWT_VERSION"
 fi
-
 echo "Build waltid-sd-jwt"
-./gradlew assemble
+# ./gradlew assemble
+./build.sh $1
 mvn install:install-file -Dfile=build/libs/waltid-sd-jwt-jvm-$SD_JWT_VERSION.jar -DgroupId=id.walt -DartifactId=waltid-sd-jwt-jvm -Dversion=$SD_JWT_VERSION -Dpackaging=jar -DlocalRepositoryPath=../../.m2/repository
 cd ..
 
@@ -71,8 +71,9 @@ if git rev-parse "refs/tags/$SERVICE_MATRIX_VERSION" >/dev/null 2>&1; then
     git checkout "$SERVICE_MATRIX_VERSION"
 fi
 echo "Build waltid-servicematrix"
-./gradlew assemble
-mvn install:install-file -Dfile=build/libs/WaltID-ServiceMatrix-$SERVICE_MATRIX_VERSION.jar -DgroupId=id.walt -DartifactId=WaltID-ServiceMatrix -Dversion=$SERVICE_MATRIX_VERSION -Dpackaging=jar -DlocalRepositoryPath=../../.m2/repository
+# ./gradlew assemble
+./build.sh $1
+mvn install:install-file -Dfile=build/libs/WaltID-ServiceMatrix-$SERVICE_MATRIX_VERSION.jar -DgroupId=id.walt.servicematrix -DartifactId=WaltID-ServiceMatrix -Dversion=$SERVICE_MATRIX_VERSION -Dpackaging=jar -DlocalRepositoryPath=../../.m2/repository
 cd ..
 
 cd ..
