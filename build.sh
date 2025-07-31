@@ -3,19 +3,38 @@
 # Custom build script for waltid-ssikit
 set -e  # Exit on any error
 
-# Default value for the hash variable
+# Default values
 GIT_HOST="https://dev.azure.com/Dataspace4Health/DS4H/_git"
 
 # Parse arguments
-while [[ $# -gt 0 ]]; do
+while [[ $# -ge 0 &&  $# -lt 3 ]]; do
   case "$1" in
+    "")
+      ;&
+    --http)
+      if [[ -n "$2" && "$2" != --* ]]; then
+        GIT_TOKEN=$2
+      else
+        read -sp "Password for '$GIT_HOST': " GIT_TOKEN
+        echo
+      fi
+
+      GIT_HOST="${GIT_HOST/https:\/\//https:\/\/$GIT_TOKEN@}"
+      break
+      ;;
     --ssh)
-      SSH=true
+      if [[ -n "$2" && "$2" != --* ]]; then
+        GIT_TOKEN=$2
+      else
+        echo "The SSH connection need the key path."
+        exit 1
+      fi
+
       GIT_HOST="git@ssh.dev.azure.com:v3/Dataspace4Health/DS4H"
-      shift 1
+      break
       ;;
     --help)
-      echo "Usage: $0 [--ssh]"
+      echo "Usage: $0 [--http|--ssh]"
       exit 0
       ;;
     *)
@@ -24,15 +43,6 @@ while [[ $# -gt 0 ]]; do
       ;;
   esac
 done
-
-# Use the ssh
-if [[ -n $SSH ]]; then
-  echo "Using ssh"
-else
-  read -sp "Password for '$GIT_HOST': " token
-  echo
-  GIT_HOST="${GIT_HOST/https:\/\//https:\/\/$token@}"
-fi
 
 get_dependency_version() {
   dep_name=$1
@@ -57,8 +67,7 @@ if git rev-parse "refs/tags/$SD_JWT_VERSION" >/dev/null 2>&1; then
     git checkout "$SD_JWT_VERSION"
 fi
 echo "Build waltid-sd-jwt"
-# ./gradlew assemble
-./build.sh $1
+./build.sh $1 $2
 mvn install:install-file -Dfile=build/libs/waltid-sd-jwt-jvm-$SD_JWT_VERSION.jar -DgroupId=id.walt -DartifactId=waltid-sd-jwt-jvm -Dversion=$SD_JWT_VERSION -Dpackaging=jar -DlocalRepositoryPath=../../.m2/repository
 cd ..
 
@@ -71,8 +80,7 @@ if git rev-parse "refs/tags/$SERVICE_MATRIX_VERSION" >/dev/null 2>&1; then
     git checkout "$SERVICE_MATRIX_VERSION"
 fi
 echo "Build waltid-servicematrix"
-# ./gradlew assemble
-./build.sh $1
+./build.sh $1 $2
 mvn install:install-file -Dfile=build/libs/WaltID-ServiceMatrix-$SERVICE_MATRIX_VERSION.jar -DgroupId=id.walt.servicematrix -DartifactId=WaltID-ServiceMatrix -Dversion=$SERVICE_MATRIX_VERSION -Dpackaging=jar -DlocalRepositoryPath=../../.m2/repository
 cd ..
 
