@@ -102,7 +102,7 @@ dependencies {
     implementation("com.sksamuel.hoplite:hoplite-hikaricp:2.7.5")
 
     // Service-Matrix
-    implementation("id.walt.servicematrix:WaltID-ServiceMatrix:1.1.3")
+    implementation("id.walt.servicematrix:WaltID-ServiceMatrix:1.SNAPSHOT")
 
     // Kotlin
     implementation("org.jetbrains.kotlin:kotlin-stdlib:1.9.10")
