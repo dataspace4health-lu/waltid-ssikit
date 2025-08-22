@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1.2
 ### Configuration
 
 # set --build-arg SKIP_TESTS=true to use
