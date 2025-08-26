@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1.2
 ### Configuration
 
 # set --build-arg SKIP_TESTS=true to use
@@ -46,8 +45,10 @@ VOLUME /home/gradle/.gradle
 RUN chmod +x build.sh && \
     if [ -z "${GIT_TOKEN}" ]; then \
         # $GIT_TOKEN is empty, using ssh
+        echo "SSH"; \
         --mount=type=ssh ./build.sh --ssh; \
     else \
+        echo "NO SSH"; \
         ./build.sh --http ${GIT_TOKEN}; \
     fi
 
