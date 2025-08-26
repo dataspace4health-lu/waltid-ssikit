@@ -85,5 +85,6 @@ cd ..
 cd ..
 rm -rf ./repos
 
+./gradlew --stop
 echo "Build waltid-ssikit"
 ./gradlew -i clean installDist -x test
