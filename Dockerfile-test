@@ -42,13 +42,11 @@ VOLUME /home/gradle/.gradle
 #     else echo "* Building but skipping tests" && ./gradlew -i clean installDist -x test; \
 #     fi
 
-RUN chmod +x build.sh && \
+RUN --mount=type=ssh \
+    chmod +x build.sh && \
     if [ -z "${GIT_TOKEN}" ]; then \
-        # $GIT_TOKEN is empty, using ssh
-        echo "SSH"; \
-        --mount=type=ssh ./build.sh --ssh; \
+        ./build.sh --ssh; \
     else \
-        echo "NO SSH"; \
         ./build.sh --http ${GIT_TOKEN}; \
     fi
 
