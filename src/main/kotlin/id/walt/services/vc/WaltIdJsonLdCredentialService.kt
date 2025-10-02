@@ -200,7 +200,7 @@ open class WaltIdJsonLdCredentialService : JsonLdCredentialService() {
             // Load all did in the proof different than the issuer,
             // which has already been loaded before
             val did = ldProof.verificationMethod.toString().split("#")[0]
-            if (did != issuer && !DidService.importKeys(issuer))
+            if (did != issuer && !DidService.importKeys(did))
             {
                 throw IllegalArgumentException("Could not resolve verification keys")
             }
