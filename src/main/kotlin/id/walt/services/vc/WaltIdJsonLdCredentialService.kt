@@ -197,6 +197,14 @@ open class WaltIdJsonLdCredentialService : JsonLdCredentialService() {
         for (i in ldProofs.indices.reversed()) {
             val ldProof = ldProofs[i]
             
+            // Load all did in the proof different than the issuer,
+            // which has already been loaded before
+            val did = ldProof.verificationMethod.toString().split("#")[0]
+            if (did != issuer && !DidService.importKeys(did))
+            {
+                throw IllegalArgumentException("Could not resolve verification keys")
+            }
+
             // LdProof.removeFromJsonLdObject(jsonLdObject)
             // val proofsToVerify = ldProofs.take(i)
             // proofsToVerify?.forEach {
